@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "jonaprieto.tmuxkeys",
+  "name": "Tmux Keys",
+  "version": "0.1.0",
+  "author": "jonaprieto",
+  "description": "Shows the main tmux keys and presses the one you choose",
+  "kinds": ["overlay"],
+  "entryPoints": { "overlay": "TmuxKeys.qml" }
+}
