@@ -7,7 +7,7 @@
 
 Learn tmux while you use it. A menu for [Omarchy](https://omarchy.org) shows the main tmux keys and presses the one you choose, like which-key in Emacs.
 
-<img src="screenshot.png" alt="The menu, with the keys for panes, windows and sessions in three columns" width="800">
+<img src="preview.png" alt="The menu, with the keys for panes, windows and sessions in three columns" width="800">
 
 ## Install
 
