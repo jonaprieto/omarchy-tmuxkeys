@@ -15,6 +15,8 @@ Learn tmux while you use it. A menu for [Omarchy](https://omarchy.org) shows the
 omarchy plugin add https://github.com/jonaprieto/omarchy-tmuxkeys.git --enable
 ```
 
+It uses tmux, which comes with Omarchy.
+
 Then open it with a shortcut. Add this line to `~/.config/hypr/bindings.lua` to use `Super+Alt+K`, which normally opens Omarchy's list of tmux keys:
 
 ```lua
