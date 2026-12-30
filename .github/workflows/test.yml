@@ -1,0 +1,46 @@
+name: Test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  merge_group:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan the history for credentials
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --retry 3 -fsSL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o scanner.tar.gz
+          echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  scanner.tar.gz' | sha256sum -c -
+          tar -xzf scanner.tar.gz gitleaks
+          ./gitleaks git --redact=100 --ignore-gitleaks-allow --gitleaks-ignore-path=/dev/null "$GITHUB_WORKSPACE"
+      - name: Test the key map and translations
+        run: node test_keys.mjs
+      - name: Check the manifest and entry point
+        run: |
+          python3 -I - <<'PY'
+          import json, pathlib
+          plugin = json.loads(pathlib.Path('manifest.json').read_text())
+          assert plugin['schemaVersion'] == 1 and plugin['kinds'] == ['overlay']
+          assert plugin['id'] in pathlib.Path(plugin['entryPoints']['overlay']).read_text()
+          PY
+  qml:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    timeout-minutes: 10
+    steps:
+      - run: pacman -Syu --noconfirm qt6-declarative
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Parse QML
+        run: |
+          for file in *.qml; do /usr/lib/qt6/bin/qmlformat "$file" >/dev/null; done
